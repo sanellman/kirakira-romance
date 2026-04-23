@@ -10,13 +10,21 @@ const notoSansThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "KIRAKIRA ROMANCE - Official Fan Site",
+  title: "Kiraro Land - Official Fan Site",
   description:
     "เว็บไซต์แฟนคลับอย่างไม่เป็นทางการของวง KIRAKIRA ROMANCE วงไอดอลสาวน่ารัก",
   openGraph: {
-    title: "KIRAKIRA ROMANCE",
-    description: "วงไอดอลสาวน่ารัก พาสเทลหวาน",
-    siteName: "KIRAKIRA ROMANCE Fan Site",
+    title: "Kiraro Land",
+    description: "IDOL Group from MONOPHINE with 7 members Generation 3「Stay you love with me」",
+    siteName: "Kiraro Land Fan Site",
+    type: "website",
+    images: [{ url: "/images/cards/card7.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kiraro Land",
+    description: "IDOL Group from MONOPHINE with 7 members Generation 3「Stay you love with me」",
+    images: ["/images/cards/card7.jpg"],
   },
 };
 
