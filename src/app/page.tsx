@@ -1,65 +1,68 @@
-import Image from "next/image";
+import FlipCardGame from "@/components/game/FlipCardGame";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative min-h-screen bg-[#fdf2f8] overflow-hidden py-6">
+      {/* Animated blobs */}
+      <div
+        className="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-40 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, #f9a8d4, #e879f9)",
+          animation: "blobMove1 8s ease-in-out infinite",
+        }}
+      />
+      <div
+        className="absolute top-1/3 -right-24 w-80 h-80 rounded-full opacity-30 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, #a78bfa, #818cf8)",
+          animation: "blobMove2 10s ease-in-out infinite",
+        }}
+      />
+      <div
+        className="absolute bottom-10 left-1/4 w-72 h-72 rounded-full opacity-30 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, #fbcfe8, #fda4af)",
+          animation: "blobMove3 7s ease-in-out infinite",
+        }}
+      />
+      <div
+        className="absolute top-10 right-1/3 w-48 h-48 rounded-full opacity-20 blur-2xl"
+        style={{
+          background: "radial-gradient(circle, #fef08a, #fde68a)",
+          animation: "blobMove1 12s ease-in-out infinite reverse",
+        }}
+      />
+
+      {/* Dot pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage: "radial-gradient(#be185d 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
+
+      <style>{`
+        @keyframes blobMove1 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(40px, -30px) scale(1.05); }
+          66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        @keyframes blobMove2 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          33% { transform: translate(-50px, 30px) scale(1.08); }
+          66% { transform: translate(20px, -40px) scale(0.92); }
+        }
+        @keyframes blobMove3 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(30px, -50px) scale(1.1); }
+        }
+      `}</style>
+
+      {/* Content */}
+      <div className="relative z-10">
+        <FlipCardGame />
+      </div>
     </div>
   );
 }
